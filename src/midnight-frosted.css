@@ -1,0 +1,634 @@
+/**
+ * Midnight Navy · Frosted Glassmorphism UI (`v2027.3`)
+ * Zero-dependency drop-in stylesheet.
+ *
+ * Core Invariants:
+ * 1. Three-Layer Material Stack: Midnight Navy Stage -> Frosted Alabaster Chrome -> Solid #ffffff Content
+ * 2. Concentric Corner Parity: Family A Architectural (14 -> 10 -> 8 -> 7 -> 5px) vs Family B Capsule (9999px)
+ * 3. Paper-Thin 1px Diagonal Specular Rims (mask-composite: exclude) — ZERO thick double-bevels
+ * 4. Strict Bilateral Symmetry & Equal-Track Grids (repeat(N, minmax(0, 1fr)), align-items: stretch)
+ * 5. overflow: clip on outer frosted shells (preserves sticky sidebars & prevents pointed narrow corners)
+ * 6. Full prefers-reduced-transparency & prefers-reduced-motion accessibility fallbacks
+ */
+
+:root {
+  /* Palette */
+  --mf-navy-950: #051122;
+  --mf-navy-850: #091d38;
+  --mf-navy-800: #040d1b;
+  --mf-royal-500: #1f5698;
+  --mf-royal-600: #153d72;
+  --mf-royal-hover-400: #2664ae;
+  --mf-royal-hover-550: #194886;
+
+  --mf-solid-white: #ffffff;
+  --mf-alabaster-50: #f7fafe;
+  --mf-alabaster-100: #f1f5fa;
+  --mf-border-hairline: #e2eaf3;
+  --mf-border-control: #cbd5e1;
+
+  --mf-ink-strong: #08182e;
+  --mf-ink-primary: #1e3148;
+  --mf-ink-secondary: #3d516b;
+  --mf-ink-muted: #586c85;
+  --mf-ink-inverse: #ffffff;
+  --mf-ink-inverse-muted: rgba(226, 236, 248, 0.78);
+
+  --mf-success: #047857;
+  --mf-success-soft: #ecfdf5;
+  --mf-warning: #9a3412;
+  --mf-warning-soft: #fffbeb;
+  --mf-danger: #b91c1c;
+  --mf-danger-soft: #fef2f2;
+
+  /* Concentric Corner Radii */
+  --mf-r-shell: 14px;
+  --mf-r-shell-clip: 13px;
+  --mf-r-pane: 10px;
+  --mf-r-control: 8px;
+  --mf-r-chip: 7px;
+  --mf-r-thumb: 5px;
+  --mf-r-pill: 9999px;
+
+  /* Uniform Spacing & Heights */
+  --mf-stage-pad: 20px;
+  --mf-sidebar-w: 236px;
+  --mf-moat: 16px;
+  --mf-pane-pad: 24px;
+  --mf-section-gap: 24px;
+  --mf-grid-gap: 16px;
+  --mf-card-pad: 16px;
+  --mf-h-toolbar: 36px;
+  --mf-h-form: 40px;
+  --mf-h-touch: 44px;
+
+  /* Typography */
+  --mf-font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --mf-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mf-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Subtle tactile frosted micro-texture */
+  --mf-frost-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23f)' opacity='1'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ============================================================================
+   1. MIDNIGHT NAVY OUTER VIEWPORT STAGE
+   ============================================================================ */
+.mf-stage {
+  position: relative;
+  min-height: 100vh;
+  padding: var(--mf-stage-pad);
+  padding-bottom: 92px;
+  font-family: var(--mf-font-sans);
+  color: var(--mf-ink-strong);
+  background: linear-gradient(155deg, var(--mf-navy-950) 0%, var(--mf-navy-850) 48%, var(--mf-navy-800) 100%);
+  overflow-x: clip;
+}
+
+.mf-ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mf-ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.72;
+}
+
+/* ============================================================================
+   2. FROSTED CHROME APPLICATION SHELL (overflow: clip -> zero pointed corners!)
+   ============================================================================ */
+.mf-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin-inline: auto;
+  display: flex;
+  min-height: calc(100vh - 88px);
+  border-radius: var(--mf-r-shell);
+  overflow: clip;
+  isolation: isolate;
+  background: linear-gradient(155deg, rgba(247, 250, 254, 0.80) 0%, rgba(232, 240, 249, 0.68) 100%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    0 0 0 1px rgba(5, 17, 34, 0.14),
+    0 24px 60px -16px rgba(2, 8, 20, 0.52),
+    0 6px 18px -6px rgba(2, 8, 20, 0.30);
+}
+
+/* Paper-thin 1px diagonal specular white rim */
+.mf-shell::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.14) 42%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* ============================================================================
+   3. WAYFINDING SIDEBAR (Frost Light Default + Midnight Navy Smoked Mode)
+   ============================================================================ */
+.mf-sidebar {
+  width: var(--mf-sidebar-w);
+  flex-shrink: 0;
+  border-right: 1px solid rgba(15, 36, 66, 0.085);
+  background: rgba(247, 250, 254, 0.42);
+}
+
+.mf-sidebar-inner {
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+[data-chrome="navy"] .mf-sidebar {
+  background: linear-gradient(180deg, rgba(10, 27, 54, 0.86) 0%, rgba(6, 18, 38, 0.90) 100%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  backdrop-filter: blur(28px) saturate(140%);
+  border-right-color: rgba(255, 255, 255, 0.10);
+  color: var(--mf-ink-inverse);
+}
+
+.mf-nav-item {
+  width: 100%;
+  height: var(--mf-h-toolbar);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: var(--mf-r-control);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mf-ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.mf-nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 1.75;
+}
+
+.mf-nav-item[data-active="true"] {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.96);
+  color: var(--mf-ink-strong);
+  font-weight: 600;
+  box-shadow: 0 2px 8px -2px rgba(5, 17, 34, 0.08);
+}
+
+[data-chrome="navy"] .mf-nav-item {
+  color: var(--mf-ink-inverse-muted);
+}
+
+[data-chrome="navy"] .mf-nav-item[data-active="true"] {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--mf-ink-inverse);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* ============================================================================
+   4. WORKSPACE TOPBAR & SOLID #FFFFFF CONTENT PLANE
+   ============================================================================ */
+.mf-workspace-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mf-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(15, 36, 66, 0.08);
+  background: linear-gradient(180deg, rgba(248, 251, 255, 0.84) 0%, rgba(240, 246, 252, 0.72) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+
+.mf-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mf-content-moat {
+  padding: var(--mf-moat);
+  flex: 1;
+}
+
+.mf-content-pane {
+  background: var(--mf-solid-white);
+  border-radius: var(--mf-r-pane);
+  border: 1px solid var(--mf-border-hairline);
+  padding: var(--mf-pane-pad);
+  box-shadow:
+    0 1px 2px rgba(5, 17, 34, 0.04),
+    0 6px 18px -6px rgba(5, 17, 34, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mf-section-gap);
+}
+
+/* ============================================================================
+   5. UNIFORM SYMMETRIC GRIDS & CARDS (Equal Tracks + Equal Row Heights!)
+   ============================================================================ */
+.mf-card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mf-grid-gap);
+  align-items: stretch;
+}
+
+.mf-card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mf-grid-gap);
+  align-items: stretch;
+}
+
+.mf-card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--mf-grid-gap);
+  align-items: stretch;
+}
+
+.mf-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--mf-solid-white);
+  border: 1px solid var(--mf-border-hairline);
+  border-radius: var(--mf-r-pane);
+  padding: var(--mf-card-pad);
+  box-shadow: 0 1px 2px rgba(5, 17, 34, 0.03), 0 4px 12px -4px rgba(5, 17, 34, 0.05);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.mf-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* ============================================================================
+   6. UNIFIED FROSTED ACTION BUTTONS & INPUTS (Identical Sibling Geometry!)
+   ============================================================================ */
+.mf-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--mf-h-toolbar);
+  padding: 0 14px;
+  border-radius: var(--mf-r-control);
+  border: 1px solid transparent;
+  font-family: var(--mf-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+  transition: all 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.mf-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.mf-btn-primary {
+  background: linear-gradient(145deg, rgba(31, 86, 152, 0.92) 0%, rgba(21, 61, 114, 0.96) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  color: var(--mf-ink-inverse);
+  border-color: rgba(15, 45, 86, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(8, 26, 52, 0.34),
+    0 6px 16px -6px rgba(15, 45, 86, 0.44);
+}
+
+.mf-btn-primary::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.24) 100%);
+}
+
+.mf-btn-primary:hover {
+  background: linear-gradient(145deg, rgba(38, 100, 174, 0.95) 0%, rgba(25, 72, 134, 0.98) 100%);
+  transform: translateY(-1px);
+}
+
+.mf-btn-frosted {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 248, 253, 0.78) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+  color: var(--mf-ink-strong);
+  border-color: var(--mf-border-control);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 2px 6px -2px rgba(5, 17, 34, 0.08);
+}
+
+.mf-btn-frosted:hover {
+  background: #ffffff;
+  border-color: #94a3b8;
+}
+
+.mf-input,
+.mf-select {
+  height: var(--mf-h-form);
+  width: 100%;
+  padding: 0 12px;
+  border-radius: var(--mf-r-control);
+  border: 1px solid var(--mf-border-control);
+  background: var(--mf-solid-white);
+  color: var(--mf-ink-strong);
+  font-family: var(--mf-font-sans);
+  font-size: 14px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.mf-input:focus,
+.mf-select:focus,
+.mf-btn:focus-visible,
+.mf-pill-item:focus-visible {
+  outline: none;
+  border-color: var(--mf-royal-500);
+  box-shadow: 0 0 0 3px rgba(31, 86, 152, 0.24);
+}
+
+/* ============================================================================
+   7. CAPSULE-IN-CAPSULE FAMILY (9999px Segmented Pills & Floating Dock!)
+   ============================================================================ */
+.mf-pill-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--mf-r-pill);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(242, 247, 253, 0.64) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    0 0 0 1px rgba(15, 36, 66, 0.07);
+}
+
+.mf-pill-item {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--mf-r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mf-ink-secondary);
+  font-family: var(--mf-font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 140ms ease;
+}
+
+.mf-pill-item[data-active="true"] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(247, 250, 254, 0.92) 100%);
+  border-color: rgba(255, 255, 255, 0.98);
+  color: var(--mf-ink-strong);
+  box-shadow: 0 2px 6px -1px rgba(5, 17, 34, 0.12);
+}
+
+.mf-floating-dock-wrap {
+  position: fixed;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Concentric Capsule-in-Capsule: Outer dock 9999px matches inner pill tracks & dock button! */
+.mf-floating-dock {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--mf-r-pill);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 247, 253, 0.74) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 16px 36px -12px rgba(4, 13, 27, 0.34),
+    0 0 0 1px rgba(5, 17, 34, 0.10);
+}
+
+.mf-floating-dock .mf-btn {
+  border-radius: var(--mf-r-pill);
+}
+
+.mf-dock-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(15, 36, 66, 0.12);
+}
+
+.mf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--mf-r-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--mf-solid-white);
+  border: 1px solid var(--mf-border-hairline);
+}
+
+/* ============================================================================
+   8. ACCORDIONS & CENTERED MODALS
+   ============================================================================ */
+details.mf-accordion {
+  background: var(--mf-solid-white);
+  border: 1px solid var(--mf-border-hairline);
+  border-radius: var(--mf-r-pane);
+  overflow: clip;
+}
+
+details.mf-accordion[open] {
+  border-left: 4px solid var(--mf-royal-500);
+}
+
+details.mf-accordion > summary {
+  list-style: none;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mf-ink-strong);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+details.mf-accordion[open] > summary {
+  background: var(--mf-alabaster-50);
+  border-bottom: 1px solid var(--mf-border-hairline);
+}
+
+.mf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 17, 34, 0.48);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.mf-modal {
+  width: 100%;
+  max-width: 520px;
+  background: var(--mf-solid-white);
+  border: 1px solid var(--mf-border-hairline);
+  border-radius: var(--mf-r-shell);
+  padding: 24px;
+  box-shadow: 0 28px 60px -14px rgba(2, 8, 20, 0.45);
+}
+
+/* ============================================================================
+   9. RESPONSIVE SYMMETRY & ANTI-POINTED-CORNER GUARDRAILS
+   ============================================================================ */
+@media (max-width: 1024px) {
+  .mf-stage {
+    padding: 12px;
+    padding-bottom: 92px;
+  }
+  .mf-sidebar {
+    display: none;
+  }
+  .mf-topbar {
+    border-radius: var(--mf-r-shell-clip) var(--mf-r-shell-clip) 0 0;
+  }
+  .mf-card-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .mf-btn,
+  .mf-input,
+  .mf-select {
+    height: var(--mf-h-touch);
+    font-size: 16px;
+  }
+  .mf-card-grid-2,
+  .mf-card-grid-3,
+  .mf-card-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================================
+   10. MANDATORY ACCESSIBILITY FALLBACKS
+   ============================================================================ */
+@media (prefers-reduced-transparency: reduce) {
+  .mf-shell,
+  .mf-sidebar,
+  .mf-topbar,
+  .mf-pill-track,
+  .mf-floating-dock,
+  .mf-btn-primary,
+  .mf-btn-frosted,
+  .mf-modal-backdrop {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .mf-shell,
+  .mf-topbar {
+    background: var(--mf-alabaster-50) !important;
+    border-color: var(--mf-border-control) !important;
+  }
+  [data-chrome="navy"] .mf-sidebar {
+    background: var(--mf-navy-850) !important;
+  }
+  .mf-pill-track,
+  .mf-floating-dock,
+  .mf-btn-frosted {
+    background: var(--mf-solid-white) !important;
+    border-color: var(--mf-border-control) !important;
+  }
+  .mf-btn-primary {
+    background: var(--mf-royal-600) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .mf-btn:hover,
+  .mf-card:hover {
+    transform: none !important;
+  }
+}

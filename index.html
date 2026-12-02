@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Navy · Frosted Glassmorphism UI — Interactive Showcase &amp; Symmetry Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/midnight-frosted.css" />
+  <style>
+    body { margin: 0; }
+    .lab-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 8px -3px rgba(5, 17, 34, 0.08);
+    }
+    [data-chrome="navy"] .lab-brand {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .lab-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mf-font-display);
+      font-weight: 800;
+      font-size: 13px;
+      color: #ffffff;
+      background: linear-gradient(145deg, #1f5698 0%, #153d72 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+      flex-shrink: 0;
+    }
+    .lab-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mf-ink-muted);
+      margin-bottom: 8px;
+    }
+    [data-chrome="navy"] .lab-section-label {
+      color: rgba(226, 236, 248, 0.56);
+    }
+    .lab-hero {
+      position: relative;
+      border-radius: 10px;
+      padding: 24px;
+      color: #ffffff;
+      background:
+        radial-gradient(circle 420px at 88% 18%, rgba(38, 100, 174, 0.42), transparent 72%),
+        linear-gradient(135deg, #071932 0%, #0d274c 52%, #153d72 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .lab-hero h2 {
+      margin: 6px 0 8px;
+      font-family: var(--mf-font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .lab-hero p {
+      margin: 0;
+      max-width: 620px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(226, 236, 248, 0.86);
+    }
+    .lab-swatch {
+      height: 52px;
+      border-radius: 7px;
+      border: 1px solid rgba(15, 36, 66, 0.08);
+      margin-bottom: 10px;
+    }
+    .lab-concentric-outer {
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(155deg, rgba(247, 250, 254, 0.92), rgba(232, 240, 249, 0.82));
+      border: 1px solid #cbd5e1;
+    }
+    .lab-concentric-inner {
+      border-radius: 10px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid #e2eaf3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lab-capsule-stage {
+      border-radius: 10px;
+      padding: 20px;
+      background: linear-gradient(135deg, #071932 0%, #102e59 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lab-card-media {
+      aspect-ratio: 16 / 10;
+      border-radius: 7px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .lab-badge-anchor {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+    }
+    .lab-form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lab-form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mf-ink-primary);
+    }
+    .lab-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="mf-app" class="mf-stage" data-chrome="light">
+    <div class="mf-ambient-stage" aria-hidden="true">
+      <div class="mf-ambient-orb" style="width: 580px; height: 580px; top: -160px; left: -100px; background: rgba(24, 66, 122, 0.52);"></div>
+      <div class="mf-ambient-orb" style="width: 500px; height: 500px; top: 60px; right: -120px; background: rgba(18, 52, 98, 0.48);"></div>
+      <div class="mf-ambient-orb" style="width: 600px; height: 460px; bottom: -160px; left: 14%; background: rgba(22, 60, 110, 0.46);"></div>
+    </div>
+
+    <div class="mf-shell">
+      <!-- Frosted Wayfinding Sidebar -->
+      <aside class="mf-sidebar">
+        <div class="mf-sidebar-inner">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="lab-brand">
+              <div class="lab-mark">MF</div>
+              <div>
+                <div style="font-size: 13px; font-weight: 700; letter-spacing: -0.01em;">Midnight Frosted</div>
+                <div style="font-size: 11px; color: var(--mf-ink-muted);">Design System v2027.3</div>
+              </div>
+            </div>
+
+            <nav aria-label="Lab Sections" style="display: flex; flex-direction: column; gap: 4px;">
+              <div class="lab-section-label" style="padding: 0 12px;">Interactive Lab</div>
+              <a class="mf-nav-item" href="#overview" data-active="true" style="text-decoration: none;">Overview &amp; Optics</a>
+              <a class="mf-nav-item" href="#concentric" data-active="false" style="text-decoration: none;">Concentric Parity</a>
+              <a class="mf-nav-item" href="#symmetry" data-active="false" style="text-decoration: none;">Symmetric Grids</a>
+              <a class="mf-nav-item" href="#controls" data-active="false" style="text-decoration: none;">Uniform Forms</a>
+              <a class="mf-nav-item" href="./demos/scheduler-workspace.html" data-active="false" style="text-decoration: none;">Full App Demo &rarr;</a>
+            </nav>
+          </div>
+
+          <div>
+            <div class="lab-section-label">Sidebar Chrome</div>
+            <div class="mf-pill-track" style="width: 100%;">
+              <button class="mf-pill-item" id="btn-chrome-light" data-active="true" style="flex: 1;" onclick="setChrome('light')">Frost</button>
+              <button class="mf-pill-item" id="btn-chrome-navy" data-active="false" style="flex: 1;" onclick="setChrome('navy')">Navy</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Workspace Column -->
+      <div class="mf-workspace-col">
+        <header class="mf-topbar">
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--mf-ink-muted);">Midnight Frosted UI &rsaquo; Live Component &amp; Symmetry Lab</div>
+            <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 2px; flex-wrap: wrap;">
+              <h1 style="margin: 0; font-family: var(--mf-font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.02em;">Glassmorphism + Frosted UI</h1>
+              <span style="font-size: 12px; color: var(--mf-ink-muted);">Zero build step &middot; Low monochrome refraction &middot; MIT</span>
+            </div>
+          </div>
+
+          <div class="mf-toolbar-group">
+            <a href="./demos/scheduler-workspace.html" class="mf-btn mf-btn-primary" style="text-decoration: none;">Open Full Scheduler Demo</a>
+            <button class="mf-btn mf-btn-frosted" onclick="toggleModal(true)">Preview Modal</button>
+          </div>
+        </header>
+
+        <div class="mf-content-moat">
+          <main class="mf-content-pane">
+            <!-- Hero Banner -->
+            <section id="overview" class="lab-hero">
+              <div>
+                <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(191, 219, 254, 0.90);">CANONICAL ARCHITECTURE &middot; v2027.3</div>
+                <h2>Frosted Chrome for Wayfinding. Crisp Solid White for Work.</h2>
+                <p>Built to avoid the visual noise of heavy stepped "Liquid Glass" while keeping atmospheric depth: deep Midnight Navy backdrop, paper-thin 1px specular rims, whisper-low monochrome Convex Squircle refraction (zero RGB rainbow shift), and strict bilateral symmetry.</p>
+              </div>
+              <div class="mf-toolbar-group">
+                <a href="./demos/scheduler-workspace.html" class="mf-btn mf-btn-frosted" style="text-decoration: none;">Launch Full App &rarr;</a>
+              </div>
+            </section>
+
+            <!-- Color Swatches (Equal 4-column Symmetric Grid) -->
+            <section>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px;">
+                <h2 style="margin: 0; font-family: var(--mf-font-display); font-size: 15.5px; font-weight: 700;">Core Palette (Equal-Track Symmetric Grid)</h2>
+                <span style="font-size: 12px; color: var(--mf-ink-muted);">Zero pastel sky &middot; Zero neon cyan &middot; Zero legacy hexes</span>
+              </div>
+              <div class="mf-card-grid-4">
+                <div class="mf-card">
+                  <div class="lab-swatch" style="background: linear-gradient(155deg, #051122, #091d38);"></div>
+                  <div style="font-size: 13.5px; font-weight: 600;">Midnight Navy Stage</div>
+                  <div style="font-size: 12px; color: var(--mf-ink-muted); margin-top: 2px;">#051122 &rarr; #091d38</div>
+                </div>
+                <div class="mf-card">
+                  <div class="lab-swatch" style="background: linear-gradient(145deg, #1f5698, #153d72);"></div>
+                  <div style="font-size: 13.5px; font-weight: 600;">Royal Navy Frosted CTA</div>
+                  <div style="font-size: 12px; color: var(--mf-ink-muted); margin-top: 2px;">#1f5698 &rarr; #153d72 (AAA)</div>
+                </div>
+                <div class="mf-card">
+                  <div class="lab-swatch" style="background: linear-gradient(155deg, #f7fafe, #e8f0f9);"></div>
+                  <div style="font-size: 13.5px; font-weight: 600;">Frosted Alabaster Chrome</div>
+                  <div style="font-size: 12px; color: var(--mf-ink-muted); margin-top: 2px;">#f7fafe &middot; 80% &rarr; 68% blur</div>
+                </div>
+                <div class="mf-card">
+                  <div class="lab-swatch" style="background: #ffffff; border: 1px solid #e2eaf3;"></div>
+                  <div style="font-size: 13.5px; font-weight: 600;">Solid Content Plane</div>
+                  <div style="font-size: 12px; color: var(--mf-ink-muted); margin-top: 2px;">#ffffff &middot; 1px #e2eaf3</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Concentric Corner Parity (Equal-Height Paired Split) -->
+            <section id="concentric">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px;">
+                <h2 style="margin: 0; font-family: var(--mf-font-display); font-size: 15.5px; font-weight: 700;">Law of Concentric Corner Parity</h2>
+                <span style="font-size: 12px; color: var(--mf-ink-muted);">Outer shell ALWAYS matches inner shape family</span>
+              </div>
+              <div class="mf-card-grid-2">
+                <div class="mf-card">
+                  <div class="lab-section-label">Family A &middot; Architectural Rounded (R_outer = R_inner + P)</div>
+                  <p style="margin: 0 0 14px; font-size: 13px; color: var(--mf-ink-secondary); line-height: 1.5;">Outer Shell / Modal (<strong>14px</strong>) &rarr; Solid Pane / Card (<strong>10px</strong>) &rarr; Toolbar Buttons &amp; Inputs (<strong>8px</strong>) &rarr; Calendar Chips (<strong>7px</strong>) &rarr; Thumbnails (<strong>5px</strong>).</p>
+                  <div class="lab-concentric-outer mf-card-footer" style="padding: 12px;">
+                    <div class="lab-concentric-inner">
+                      <button class="mf-btn mf-btn-primary">Publish Now (8px)</button>
+                      <button class="mf-btn mf-btn-frosted">Schedule Post (8px)</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mf-card">
+                  <div class="lab-section-label">Family B &middot; Capsule-in-Capsule (9999px Parity)</div>
+                  <p style="margin: 0 0 14px; font-size: 13px; color: var(--mf-ink-secondary); line-height: 1.5;">Whenever inner segmented toggles use <strong>9999px</strong> capsule corners, the outer floating dock AND every button inside that dock MUST also use <strong>9999px</strong>.</p>
+                  <div class="lab-capsule-stage mf-card-footer" style="padding: 16px;">
+                    <div class="mf-floating-dock" data-soft-refract="true" data-radius="9999" data-disp="7" data-blur="18">
+                      <div class="mf-pill-track">
+                        <button class="mf-pill-item" data-active="true">Scheduler</button>
+                        <button class="mf-pill-item" data-active="false">Analytics</button>
+                      </div>
+                      <button class="mf-btn mf-btn-primary">+ New Post</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Symmetrical Card Grid with Uniform Slot Anatomy & Identical Badge Anchor -->
+            <section id="symmetry">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px;">
+                <h2 style="margin: 0; font-family: var(--mf-font-display); font-size: 15.5px; font-weight: 700;">Bilateral Symmetry &amp; Equal Row Height Proof</h2>
+                <span style="font-size: 12px; color: var(--mf-ink-muted);">Identical 16:10 media, identical bottom-right badges, bottom-pinned footers</span>
+              </div>
+              <div class="mf-card-grid-3">
+                <article class="mf-card">
+                  <div class="lab-card-media" style="background: linear-gradient(135deg, #1b365d, #3b597f);">
+                    <span class="mf-status-pill lab-badge-anchor" style="color: var(--mf-success);">Published</span>
+                  </div>
+                  <div style="font-size: 14px; font-weight: 600;">Coastal Editorial Series</div>
+                  <div style="font-size: 12.5px; color: var(--mf-ink-muted); margin-top: 4px;">Carousel &middot; 6 photos &middot; Instagram</div>
+                  <div class="mf-card-footer" style="font-size: 12px; color: var(--mf-ink-secondary); border-top: 1px solid var(--mf-border-hairline);">Dec 6 &middot; 10:30 AM PT</div>
+                </article>
+                <article class="mf-card">
+                  <div class="lab-card-media" style="background: linear-gradient(135deg, #273c56, #53687e);">
+                    <span class="mf-status-pill lab-badge-anchor" style="color: var(--mf-royal-600);">Scheduled</span>
+                  </div>
+                  <div style="font-size: 14px; font-weight: 600;">Atelier Daylight Lookbook</div>
+                  <div style="font-size: 12.5px; color: var(--mf-ink-muted); margin-top: 4px;">Reel Cover &middot; Auto-sized 2048px</div>
+                  <div class="mf-card-footer" style="font-size: 12px; color: var(--mf-ink-secondary); border-top: 1px solid var(--mf-border-hairline);">Dec 8 &middot; 1:00 PM PT</div>
+                </article>
+                <article class="mf-card">
+                  <div class="lab-card-media" style="background: linear-gradient(135deg, #0d213d, #1f487e);">
+                    <span class="mf-status-pill lab-badge-anchor" style="color: var(--mf-royal-600);">Scheduled</span>
+                  </div>
+                  <div style="font-size: 14px; font-weight: 600;">Commercial Cinema Highlight</div>
+                  <div style="font-size: 12.5px; color: var(--mf-ink-muted); margin-top: 4px;">Super 8 + 4K Cut &middot; LinkedIn</div>
+                  <div class="mf-card-footer" style="font-size: 12px; color: var(--mf-ink-secondary); border-top: 1px solid var(--mf-border-hairline);">Dec 10 &middot; 9:00 AM PT</div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Uniform Form Controls & Accordion -->
+            <section id="controls" class="mf-card-grid-2">
+              <div class="mf-card">
+                <div class="lab-section-label">Uniform 40px Symmetrical Form Controls</div>
+                <div class="mf-card-grid-2" style="margin-bottom: 14px;">
+                  <div class="lab-form-field">
+                    <label class="lab-form-label" for="demo-title">Campaign Title</label>
+                    <input id="demo-title" class="mf-input" type="text" value="Autumn Villa Lookbook" />
+                  </div>
+                  <div class="lab-form-field">
+                    <label class="lab-form-label" for="demo-date">Publish Date</label>
+                    <input id="demo-date" class="mf-input" type="date" value="2026-12-06" />
+                  </div>
+                </div>
+                <div class="mf-card-footer" style="display: flex; justify-content: flex-end; gap: 10px;">
+                  <button class="mf-btn mf-btn-frosted">Save Draft</button>
+                  <button class="mf-btn mf-btn-primary">Schedule Post</button>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <details class="mf-accordion" open>
+                  <summary>Expandable Disclosure (4px Royal Navy Open Rail)</summary>
+                  <div style="padding: 14px 16px; font-size: 13px; color: var(--mf-ink-secondary); line-height: 1.55;">
+                    Secondary configuration and progressive disclosures live inside crisp <code>details.mf-accordion</code> blocks so primary workspaces stay low-density and scannable.
+                  </div>
+                </details>
+                <details class="mf-accordion">
+                  <summary>Accessibility &amp; Reduced Transparency Guarantee</summary>
+                  <div style="padding: 14px 16px; font-size: 13px; color: var(--mf-ink-secondary); line-height: 1.55;">
+                    Automatically swaps translucent frost to high-contrast solid <code>#f7fafe</code> / <code>#ffffff</code> under <code>prefers-reduced-transparency: reduce</code>.
+                  </div>
+                </details>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mathematically Centered Concentric Floating Capsule Dock -->
+    <div class="mf-floating-dock-wrap">
+      <div class="mf-floating-dock" data-soft-refract="true" data-radius="9999" data-disp="7" data-blur="20">
+        <div class="mf-pill-track">
+          <button class="mf-pill-item" id="opt-low" data-active="true" onclick="setOptics('low')">Low Refraction</button>
+          <button class="mf-pill-item" id="opt-off" data-active="false" onclick="setOptics('off')">Pure Frost</button>
+        </div>
+        <div class="mf-dock-divider" aria-hidden="true"></div>
+        <a href="./demos/scheduler-workspace.html" class="mf-btn mf-btn-primary" style="text-decoration: none;">Open Scheduler App</a>
+      </div>
+    </div>
+
+    <!-- Centered Architectural Modal (14px outer -> 8px controls) -->
+    <div id="demo-modal" class="mf-modal-backdrop lab-hidden" onclick="if (event.target === this) toggleModal(false)">
+      <div class="mf-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h3 id="modal-title" style="margin: 0 0 6px; font-family: var(--mf-font-display); font-size: 17px; font-weight: 700;">Centered Architectural Modal (14px)</h3>
+        <p style="margin: 0 0 18px; font-size: 13px; color: var(--mf-ink-muted);">All creation &amp; edit flows open in a mathematically centered 14px modal rather than expanding inline and shifting page geometry.</p>
+        <div class="lab-form-field" style="margin-bottom: 18px;">
+          <label class="lab-form-label" for="modal-name">Project Name</label>
+          <input id="modal-name" class="mf-input" type="text" placeholder="e.g. Sonoma Winery Editorial" />
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button class="mf-btn mf-btn-frosted" onclick="toggleModal(false)">Cancel</button>
+          <button class="mf-btn mf-btn-primary" onclick="toggleModal(false)">Create Project</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initFrostedRefraction } from './src/convex-squircle-refract.js';
+    const refract = initFrostedRefraction({ mode: 'low' });
+
+    window.setOptics = (mode) => {
+      refract.setMode(mode);
+      document.getElementById('opt-low').dataset.active = String(mode === 'low');
+      document.getElementById('opt-off').dataset.active = String(mode === 'off');
+    };
+
+    window.setChrome = (mode) => {
+      document.getElementById('mf-app').dataset.chrome = mode;
+      document.getElementById('btn-chrome-light').dataset.active = String(mode === 'light');
+      document.getElementById('btn-chrome-navy').dataset.active = String(mode === 'navy');
+    };
+
+    window.toggleModal = (open) => {
+      document.getElementById('demo-modal').classList.toggle('lab-hidden', !open);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "@wildwoodai/midnight-frosted-ui",
+  "version": "1.0.0",
+  "description": "Midnight Navy · Frosted Glassmorphism UI system with low monochrome Convex Squircle refraction, concentric corner parity, strict bilateral symmetry, working HTML demos, and an automated LLM conformance linter.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/convex-squircle-refract.js",
+  "style": "./src/midnight-frosted.css",
+  "exports": {
+    ".": "./src/convex-squircle-refract.js",
+    "./css": "./src/midnight-frosted.css",
+    "./tokens": "./tokens/tokens.json"
+  },
+  "bin": {
+    "audit-midnight-frosted": "./bin/audit-design-system.mjs"
+  },
+  "scripts": {
+    "audit": "node ./bin/audit-design-system.mjs --strict ./src ./index.html ./demos",
+    "test": "node ./bin/audit-design-system.mjs --self-test && npm run audit"
+  },
+  "keywords": [
+    "design-system",
+    "glassmorphism",
+    "frosted-ui",
+    "css",
+    "svg-filters",
+    "refraction",
+    "concentric-corners",
+    "llm-design-adherence",
+    "antigravity"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
