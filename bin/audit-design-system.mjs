@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Marketing POP Suite — Automated Design System Linter (v2027.3)
- * Enforces GEMINI.md & docs/BRAND_AND_DESIGN_SYSTEM.md mechanically so LLMs
- * and engineers never drift from Midnight Navy · Frosted Glassmorphism rules.
+ * Midnight Frosted UI — Automated Design System Linter (v2027.3)
+ * Mechanically enforces Midnight Navy · Frosted Glassmorphism rules so
+ * engineers and LLMs never drift from optics, concentric parity, or symmetry.
  *
  * Usage:
- *   node scripts/audit-design-system.mjs                     # Audit repo (packages/core/src + apps/<app>/src)
- *   node scripts/audit-design-system.mjs --strict <path...>  # Strict v2027.3 gate on specific files/dirs
- *   node scripts/audit-design-system.mjs --self-test         # Verify every rule catches violations accurately
+ *   node bin/audit-design-system.mjs                     # Audit default project dirs
+ *   node bin/audit-design-system.mjs --strict <path...>  # Strict v2027.3 gate on specific files/dirs
+ *   node bin/audit-design-system.mjs --self-test         # Verify every rule catches violations accurately
  */
 
 import fs from 'node:fs';

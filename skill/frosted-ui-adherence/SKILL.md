@@ -70,7 +70,7 @@ Do NOT wait until all files are written to check adherence. Immediately after cr
 node <design-system-repo>/bin/audit-design-system.mjs --strict <changed-file-1> <changed-file-2>
 ```
 
-*(If inside Marketing POP Suite, also run `npm run audit:design`.)*
+*(Also run your project's workspace design-audit script if configured.)*
 - **Gate:** **0 errors** required before proceeding to the next component or file.
 - If ANY error fires (`LEGACY_HEX_ZERO`, `NO_RGB_CHROMATIC_ABERRATION`, `NO_THICK_GLASS_BEVEL`, `NO_OVERFLOW_HIDDEN_ON_SHELL`, `CONCENTRIC_DOCK_PARITY`, `CANONICAL_RADIUS_SCALE`, `SYMMETRIC_HORIZONTAL_PADDING`, `NO_UNEQUAL_CARD_GRID_TRACKS`, `NO_HARDCODED_DOCK_LEFT_OFFSET`, `NO_INLINE_MIN_HEIGHT_OVERRIDE`, `REDUCED_TRANSPARENCY_REQUIRED`, `NO_PASTEL_OR_NEON_ON_FROSTED`), fix it immediately and re-run the linter until it reports `0 error(s)`.
 

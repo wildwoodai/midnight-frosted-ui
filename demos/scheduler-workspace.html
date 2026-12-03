@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marketing POP Suite — Clean Frosted Glassmorphism & Subtle Low-Refraction UI</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <title>Lumen Workspace — Midnight Navy · Frosted Glassmorphism Web App Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     /* =========================================================================
        CLEAN FROSTED GLASSMORPHISM + LOW MONOCHROME REFRACTION
-       Scoped to #mp-frosted-app (never touches host :root).
+       Scoped to #mf-workspace-app (never touches host :root).
        Design DNA:
        - "Frosted Chrome = Wayfinding" over calm luminous Glacier-Alabaster light
        - "Solid Content" (#ffffff) for crisp, glare-free readability
@@ -16,7 +16,7 @@
        - Low monochrome Convex Squircle refraction (kube.io + nikdelvin chain),
          ZERO color-changing RGB chromatic aberration
        ========================================================================= */
-    #mp-frosted-app {
+    #mf-workspace-app {
       --canvas-base: #071529;
       --ink-strong: #08182e;
       --ink-body: #1f344f;
@@ -104,7 +104,7 @@
     }
 
     /* Optional Midnight Navy Smoked-Glass Sidebar Mode */
-    #mp-frosted-app[data-chrome="midnight"] .frosted-sidebar {
+    #mf-workspace-app[data-chrome="midnight"] .frosted-sidebar {
       background:
         radial-gradient(ellipse 90% 40% at 18% 4%, rgba(34, 84, 144, 0.28) 0%, transparent 64%),
         linear-gradient(180deg, rgba(7, 21, 42, 0.92) 0%, rgba(9, 27, 52, 0.90) 55%, rgba(5, 16, 33, 0.95) 100%);
@@ -147,22 +147,22 @@
     }
     .nav-item[data-active="true"] svg { color: var(--navy-accent); }
 
-    #mp-frosted-app[data-chrome="midnight"] .nav-item { color: #cbd5e1; }
-    #mp-frosted-app[data-chrome="midnight"] .nav-item:hover {
+    #mf-workspace-app[data-chrome="midnight"] .nav-item { color: #cbd5e1; }
+    #mf-workspace-app[data-chrome="midnight"] .nav-item:hover {
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
     }
-    #mp-frosted-app[data-chrome="midnight"] .nav-item[data-active="true"] {
+    #mf-workspace-app[data-chrome="midnight"] .nav-item[data-active="true"] {
       background: rgba(255, 255, 255, 0.13);
       border-color: rgba(180, 208, 240, 0.28);
       color: #ffffff;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 4px 12px -4px rgba(2, 10, 24, 0.45);
     }
-    #mp-frosted-app[data-chrome="midnight"] .nav-item[data-active="true"] svg { color: #93c5fd; }
-    #mp-frosted-app[data-chrome="midnight"] .sidebar-brand-title { color: #ffffff !important; }
-    #mp-frosted-app[data-chrome="midnight"] .sidebar-brand-sub { color: #93c5fd !important; }
-    #mp-frosted-app[data-chrome="midnight"] .sidebar-label { color: #64748b !important; }
-    #mp-frosted-app[data-chrome="midnight"] .sidebar-brand-card {
+    #mf-workspace-app[data-chrome="midnight"] .nav-item[data-active="true"] svg { color: #93c5fd; }
+    #mf-workspace-app[data-chrome="midnight"] .sidebar-brand-title { color: #ffffff !important; }
+    #mf-workspace-app[data-chrome="midnight"] .sidebar-brand-sub { color: #93c5fd !important; }
+    #mf-workspace-app[data-chrome="midnight"] .sidebar-label { color: #64748b !important; }
+    #mf-workspace-app[data-chrome="midnight"] .sidebar-brand-card {
       background: rgba(255, 255, 255, 0.07) !important;
       border-color: rgba(180, 208, 240, 0.18) !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
@@ -171,19 +171,19 @@
       background: rgba(18, 50, 92, 0.11);
       color: #12325c;
     }
-    #mp-frosted-app[data-chrome="midnight"] .nav-badge {
+    #mf-workspace-app[data-chrome="midnight"] .nav-badge {
       background: rgba(147, 197, 253, 0.18);
       color: #dbeafe;
       border: 1px solid rgba(147, 197, 253, 0.28);
     }
-    #mp-frosted-app[data-chrome="midnight"] .frosted-sidebar .glass-pill-track {
+    #mf-workspace-app[data-chrome="midnight"] .frosted-sidebar .glass-pill-track {
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(180, 208, 240, 0.20);
     }
-    #mp-frosted-app[data-chrome="midnight"] .frosted-sidebar .glass-pill-item {
+    #mf-workspace-app[data-chrome="midnight"] .frosted-sidebar .glass-pill-item {
       color: #cbd5e1;
     }
-    #mp-frosted-app[data-chrome="midnight"] .frosted-sidebar .glass-pill-item[data-active="true"] {
+    #mf-workspace-app[data-chrome="midnight"] .frosted-sidebar .glass-pill-item[data-active="true"] {
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
       border-color: rgba(180, 208, 240, 0.34);
@@ -659,7 +659,7 @@
       .frosted-shell { background: #f7fafe !important; border-color: #cbd5e1 !important; }
       .frosted-topbar { background: #f7fafe !important; }
       .frosted-float, .glass-pill-track { background: #ffffff !important; border-color: #cbd5e1 !important; }
-      #mp-frosted-app[data-chrome="navy"] .frosted-sidebar { background: #091d38 !important; }
+      #mf-workspace-app[data-chrome="navy"] .frosted-sidebar { background: #091d38 !important; }
       .btn-primary { background: #153d72 !important; }
       .btn-frosted { background: #ffffff !important; border-color: #cbd5e1 !important; }
     }
@@ -676,7 +676,7 @@
   <!-- Dynamic Low-Refraction Monochrome Convex Squircle SVG Filters (ZERO chromatic aberration!) -->
   <svg id="frosted-svg-defs" width="0" height="0" style="position:fixed;pointer-events:none;"></svg>
 
-  <div id="mp-frosted-app" data-chrome="light" data-refract="low" class="p-3 sm:p-5 pb-24">
+  <div id="mf-workspace-app" data-chrome="light" data-refract="low" class="p-3 sm:p-5 pb-24">
     <!-- Deep Navy Atmospheric Light Orbs (Rich dark Midnight Navy, ZERO pastel baby blue) -->
     <div class="ambient-stage" aria-hidden="true">
       <div class="ambient-orb" style="width: 580px; height: 580px; top: -160px; left: -100px; background: rgba(24, 66, 122, 0.52);"></div>
@@ -691,14 +691,16 @@
       <aside class="frosted-sidebar hidden lg:block select-none">
         <div class="frosted-sidebar-inner">
         <div class="space-y-5">
-          <!-- Brand Header -->
+          <!-- Generic Demo Brand Header (Zero proprietary logos) -->
           <div class="sidebar-brand-card flex items-center gap-2.5 p-2.5 rounded-[9px]"
                style="background: rgba(255,255,255,0.68); border: 1px solid rgba(255,255,255,0.92); box-shadow: 0 0 0 1px rgba(8,24,46,0.06), 0 2px 8px -3px rgba(6,20,40,0.08);">
             <div class="w-8 h-8 rounded-[7px] flex items-center justify-center shrink-0 text-xs font-extrabold text-white"
-                 style="background: linear-gradient(145deg, #1f5698 0%, #153d72 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 4px 10px -2px rgba(21,61,114,0.44);">M</div>
+                 style="background: linear-gradient(145deg, #1f5698 0%, #153d72 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 4px 10px -2px rgba(21,61,114,0.44);" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12 12 2"/></svg>
+            </div>
             <div class="min-w-0">
-              <div class="sidebar-brand-title text-[13px] font-bold tracking-tight truncate" style="color: var(--ink-strong);">Solstice Studio</div>
-              <div class="sidebar-brand-sub text-[10.5px] font-semibold" style="color: #1a447a;">Marketing POP Suite</div>
+              <div class="sidebar-brand-title text-[13px] font-bold tracking-tight truncate" style="color: var(--ink-strong);">Lumen Workspace</div>
+              <div class="sidebar-brand-sub text-[10.5px] font-semibold" style="color: #1a447a;">Demo App · v2027.3</div>
             </div>
           </div>
 
@@ -981,13 +983,13 @@
       }
 
       const ro = new ResizeObserver((entries) => {
-        const mode = document.getElementById('mp-frosted-app').dataset.refract || 'low';
+        const mode = document.getElementById('mf-workspace-app').dataset.refract || 'low';
         for (const e of entries) apply(e.target, mode);
       });
 
       return {
         refreshAll() {
-          const mode = document.getElementById('mp-frosted-app').dataset.refract || 'low';
+          const mode = document.getElementById('mf-workspace-app').dataset.refract || 'low';
           document.querySelectorAll('[data-soft-refract="true"]').forEach(el => {
             ro.observe(el);
             apply(el, mode);
@@ -1035,7 +1037,7 @@
 
     function setChrome(mode) {
       state.chrome = mode;
-      document.getElementById('mp-frosted-app').dataset.chrome = mode;
+      document.getElementById('mf-workspace-app').dataset.chrome = mode;
       document.getElementById('chr-light').dataset.active = mode === 'light';
       document.getElementById('chr-midnight').dataset.active = mode === 'midnight';
       showToast(mode === 'light' ? 'Frosted Alabaster Chrome' : 'Midnight Navy Smoked Rail');
@@ -1043,7 +1045,7 @@
 
     function setRefract(mode) {
       state.refract = mode;
-      document.getElementById('mp-frosted-app').dataset.refract = mode;
+      document.getElementById('mf-workspace-app').dataset.refract = mode;
       document.getElementById('ref-low').dataset.active = mode === 'low';
       document.getElementById('ref-off').dataset.active = mode === 'off';
       SoftFrostRefractEngine.refreshAll();

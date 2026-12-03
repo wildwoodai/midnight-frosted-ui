@@ -1,59 +1,129 @@
 # Midnight Navy · Frosted Glassmorphism UI (`v2027.3`)
 
-A crisp, production-ready **Glassmorphism + Frosted UI** design system built for real productivity web apps — featuring **low monochrome Convex Squircle refraction** (zero rainbow chromatic aberration), **paper-thin `1px` specular rims**, **strict concentric corner parity**, **bilateral symmetry**, **working zero-build HTML demos**, an **automated static conformance linter**, and a **reusable Antigravity LLM adherence skill**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-1f5698.svg)](./LICENSE)
+[![Live Demos](https://img.shields.io/badge/Live%20Demos-GitHub%20Pages-091d38.svg)](https://wildwoodai.github.io/midnight-frosted-ui/)
+
+A crisp, production-ready **Glassmorphism + Frosted UI** open-source design system for both **public websites** and **productivity web applications** — featuring **low monochrome Convex Squircle refraction** (zero rainbow RGB chromatic aberration), **paper-thin `1px` specular rims**, **strict concentric corner parity**, **bilateral symmetry**, **working zero-build interactive HTML demos**, a **zero-dependency conformance linter**, and a **reusable LLM adherence skill**.
+
+> **Try It Live Right Now (Zero Build Step):**
+> - **[Interactive Website Landing Demo](./demos/website-landing.html)** ([Live](https://wildwoodai.github.io/midnight-frosted-ui/demos/website-landing.html)) — How to apply Midnight Frosted UI to any marketing, SaaS, or product website.
+> - **[Interactive Web App Workspace Demo](./demos/scheduler-workspace.html)** ([Live](https://wildwoodai.github.io/midnight-frosted-ui/demos/scheduler-workspace.html)) — Full multi-view web application with Frost/Navy rail toggle, solid content pane, and floating capsule dock.
+> - **[Interactive Components, Optics & Symmetry Lab](./index.html)** ([Live](https://wildwoodai.github.io/midnight-frosted-ui/)) — Test low refraction vs. pure frost, concentric corners, equal-height grids, forms, accordions, and modals live.
+
+---
+
+## Inspirations, Companies & People Behind This Design System
+
+Midnight Frosted UI did not appear out of thin air — it synthesizes ideas from several companies, designers, and open-source engineers whose work pushed glass and frosted interfaces forward, while intentionally toning down heavy "Liquid Glass" effects so real users can read and work comfortably all day.
+
+| Inspiration / Creator | What Inspired Us | How Midnight Frosted UI Adapts It |
+|---|---|---|
+| **Apple** *(iOS, macOS & visionOS Human Interface Guidelines)* | The foundational principle that **translucency is for wayfinding chrome** (sidebars, headers, floating docks) while **reading and work surfaces stay crisp and solid**, along with concentric nested corner geometry ($R_{\text{outer}} = R_{\text{inner}} + P$) and first-class `prefers-reduced-transparency` / `prefers-reduced-motion` accessibility. | Enforces a strict **three-layer stack**: Deep Midnight Navy outer stage → Frosted Alabaster chrome (or optional Smoked Navy rail) → **100% solid `#ffffff` content plane**. |
+| **[kube.io](https://kube.io/blog/liquid-glass-css-svg/)** *("Liquid Glass in the Browser: Refraction with CSS and SVG")* | Mathematical surface-height modeling using the **Convex Squircle** function $y = (1 - (1 - x)^4)^{1/4}$ and signed-distance-field (SDF) normal maps to generate real SVG `<feDisplacementMap>` optical refraction in the browser with a smooth flat center and zero inner crease lines. | Implements `src/convex-squircle-refract.js` directly from the Convex Squircle height profile so pill tracks and floating docks bend light gently along their outer rim without distorting text inside. |
+| **[Nikita Delvin (`nikdelvin/liquid-glass`)](https://github.com/nikdelvin/liquid-glass)** | The chained CSS + SVG optical filter technique (`blur(2px) → feDisplacementMap → blur(18–24px)`) that eliminates harsh pixel stair-stepping and gives web glass an organic, frosted optical feel. | Keeps the chained blur pipeline, but deliberately strips out color-shifting RGB channel splitting (`<feColorMatrix>`) and caps displacement at **6–8px monochrome** (`Low Refraction`), paired with an instant **Pure Frost** mode. |
+| **[Master.dev](https://blog.master.dev/liquid-glass-on-the-web/)** *("Liquid Glass on the Web")* | Practical engineering analysis of how SVG `backdrop-filter` behaves across Chromium, Safari, and Firefox, plus compositing performance limits and safe cross-browser fallbacks. | Ships automatic graceful degradation: Chromium gets subtle monochrome Convex Squircle refraction; Safari & Firefox receive crisp `-webkit-backdrop-filter: blur(...) saturate(140%)`; reduced-transparency users receive opaque high-contrast surfaces. |
+| **Glassmorphism & Frosted UI Pioneers** *(including Michal Malewicz / Hype4 and modern spatial UI designers)* | Atmospheric depth over dark backdrops, subtle translucent borders, and visual calm across multi-panel layouts. | Replaces washed-out pastel backgrounds, noisy film grain, and thick bulbous bevels with a rich **Midnight Navy stage (`#051122 → #091d38`)**, **paper-thin `1px` diagonal specular rims** (`mask-composite: exclude`), **WCAG AAA ink (`#08182e`, 16.8:1)**, and machine-checked **bilateral symmetry**. |
 
 ---
 
 ## Why We Built This (The Impetus)
 
-Modern "Liquid Glass" demos look dramatic in isolated marketing videos, yet repeatedly break down in real day-to-day SaaS workspaces:
-- **Heavy stepped bevels & double picture-frame borders** add visual noise around every toolbar.
-- **High-scale RGB chromatic aberration** creates color fringing that degrades reading comfort and makes UI chrome look artificial.
-- **Glass-on-glass layering** blurs photography, calendars, and financial numbers underneath translucent cards, hurting color accuracy and eye comfort.
-- **Mismatched geometry** (such as placing `9999px` pill switches inside rectangular `14px` docks, mixing uneven card heights, or leaving `overflow: hidden` breaking sticky sidebars and creating pointed corners at narrow widths) immediately ruins perceived polish.
-- **AI coding assistants drift easily** when handed only static Figma screenshots — because Figma cannot represent CSS `mask-composite: exclude` specular rims, SVG `<feDisplacementMap>` refraction math, chained `backdrop-filter` pipelines, or `prefers-reduced-transparency` fallbacks.
+Many viral "Liquid Glass" experiments look eye-catching in isolation, yet quickly break down on real websites and SaaS products:
+- **Heavy stepped bevels & double picture-frame borders** clutter toolbars and distract from content.
+- **High-scale RGB chromatic aberration** creates rainbow edge fringing that causes eye fatigue.
+- **Glass-on-glass layering** drops text and photography directly over blurry gradients, ruining legibility and color accuracy.
+- **Mismatched corner geometry & uneven grids** (putting `9999px` pill switches inside `12px` rectangular bars, leaving uneven card heights, or using `overflow: hidden` that breaks sticky sidebars and creates pointed corners on smaller screens) immediately undermine perceived craft.
+- **AI coding assistants drift easily** when given only static mockups — because static design files cannot express `mask-composite: exclude` rims, SVG `<feDisplacementMap>` math, `overflow: clip` corner preservation, or `prefers-reduced-transparency` fallbacks.
 
-**Midnight Frosted UI** solves all five problems with a single code-first system:
-1. **Three-Layer Material Separation (`translucency = wayfinding`):** Deep **Midnight Navy** outer stage (`#051122 → #091d38`) + **Frosted Alabaster Chrome** for navigation/docks + **100% Solid `#ffffff` Content Plane** (`SOLID CONTENT`) so photography and text stay razor-sharp.
-2. **Low Monochrome Convex Squircle Refraction:** Uses [`kube.io`'s Convex Squircle height profile](https://kube.io/blog/liquid-glass-css-svg/) ($y = (1 - (1 - x)^4)^{1/4}$) and [`nikdelvin/liquid-glass`'s chained blur pipeline](https://github.com/nikdelvin/liquid-glass) (`blur(2px) → displace(6–8px) → blur(18–24px)`) with **zero color-changing RGB aberration**.
-3. **Law of Concentric Corner Parity:** Nested elements ALWAYS match their parent's corner family — **Family A Architectural** (`14px → 10px → 8px → 7px → 5px`) OR **Family B Capsule-in-Capsule** (`9999px` floating dock → `9999px` pill tracks → `9999px` active thumbs & dock CTAs).
-4. **Strict Bilateral Symmetry & Uniformity:** Equal-track card grids (`repeat(N, minmax(0, 1fr))`), equal row heights (`align-items: stretch`), `padding-left === padding-right`, uniform sibling toolbar control heights, and mathematically centered docks/modals.
-5. **Executable Conformance Linter + Reusable LLM Skill:** Ships a zero-dependency 12-rule CLI linter (`bin/audit-design-system.mjs`) and an Antigravity adherence skill (`skill/frosted-ui-adherence/`) that checks compliance continuously after every file edit.
+**Midnight Frosted UI** packages the complete visual grammar, optical code, interactive website + app examples, and automated static linter into one drop-in MIT repository.
 
 ---
 
 ## Screenshots (`2×` Retina)
 
-### 1. Frosted Alabaster Chrome + Solid Content Workspace (Desktop `1440×900`)
+All screenshots below are captured directly from the brand-neutral interactive HTML demos in this repo (zero proprietary logos).
+
+### 1. Website Landing Page Demo — Frosted Frames + Solid White Content Sheets (`1440×900`)
+![Website Landing Page Desktop Hero](./assets/screenshots/website-landing-desktop.png)
+
+### 2. Website Landing Page — Smoked Midnight Navy Anchor Band & Comparison Table (`1440×900`)
+![Website Landing Page Smoked Midnight Navy Section](./assets/screenshots/website-landing-dark-band.png)
+
+### 3. Website Landing Page — Responsive Mobile Collapse (`390×844`, `0px` Overflow)
+![Website Landing Page Mobile](./assets/screenshots/website-landing-mobile.png)
+
+### 4. Web App Workspace — Default Frosted Alabaster Chrome + Floating Capsule Dock (`1440×900`)
 ![Desktop Frosted Alabaster Chrome Workspace](./assets/screenshots/desktop-frosted-chrome.png)
 
-### 2. Optional Midnight Navy Smoked Rail + High-Legibility Capsule Dock Over Scrolled Photos
-![Midnight Navy Smoked Rail and Floating Capsule Dock](./assets/screenshots/desktop-navy-rail.png)
+### 5. Web App Workspace — Optional Midnight Navy Smoked Rail (`1440×900`)
+![Midnight Navy Smoked Rail Workspace](./assets/screenshots/desktop-navy-rail.png)
 
-### 3. Responsive Narrow Viewport (`900×800`) — Zero Pointed Corners (`overflow: clip`)
+### 6. Responsive Narrow Viewport (`900×800`) — Zero Pointed Upper-Left Corners (`overflow: clip`)
 ![Responsive Narrow Sidepane View](./assets/screenshots/narrow-responsive.png)
 
-### 4. Interactive Components, Optics & Bilateral Symmetry Lab (`index.html`)
+### 7. Interactive Component, Optics & Symmetry Lab (`index.html`)
 ![Interactive Components and Symmetry Lab](./assets/screenshots/components-lab.png)
 
 ---
 
-## Working Interactive HTML Demos (Zero Build Step)
+## Interactive HTML Demos (Zero Build Step)
 
-Clone this repo and open either HTML file directly in Chrome/Safari/Edge (or serve with `npx serve .`):
+Clone the repo and open any file directly in Chrome, Safari, or Edge — or serve locally with `npx serve .` — or explore them live on GitHub Pages:
 
-| File | What You Can Try Live |
-|---|---|
-| [`index.html`](./index.html) | **Interactive Components, Optics & Symmetry Lab** — toggle **Low Monochrome Refraction vs Pure Frost**, switch **Frost vs Midnight Navy Rail**, inspect **Family A vs Family B Concentric Parity**, test **equal-height symmetrical grids**, **uniform 40px forms**, **4px open-rail accordions**, and **centered 14px modals**. |
-| [`demos/scheduler-workspace.html`](./demos/scheduler-workspace.html) | **Full Working Social Media Scheduler App** — multi-page workspace (`Scheduler`, `Pinterest Studio`, `Analytics`, `Inbox`), live channel filters, photo queue & 3-week visual calendar, concentric `9999px` floating capsule dock, and frosted royal-navy CTAs. |
+| Demo | Live Link | What You Can Try |
+|---|---|---|
+| [`demos/website-landing.html`](./demos/website-landing.html) | [Open Live Website Demo](https://wildwoodai.github.io/midnight-frosted-ui/demos/website-landing.html) | Complete product website template: sticky Frosted Alabaster header with concentric `9999px` nav pill track, `14px` frosted frames around `10px` solid white sheets, interactive hero preview region toggle, Smoked Midnight Navy comparison band, live **Monthly / Annual** pricing toggle, `4px` open-rail FAQ accordions, and a live **Low Refraction / Pure Frost / Solid Fallback** bottom dock. |
+| [`demos/scheduler-workspace.html`](./demos/scheduler-workspace.html) | [Open Live Web App Demo](https://wildwoodai.github.io/midnight-frosted-ui/demos/scheduler-workspace.html) | Multi-page productivity app (*Lumen Workspace*): toggle **Frosted Alabaster vs. Midnight Navy Rail**, switch **Low Refraction vs. Pure Frost**, filter queues & visual calendar, and open centered `14px` modals. |
+| [`index.html`](./index.html) | [Open Live Component Lab](https://wildwoodai.github.io/midnight-frosted-ui/) | Hands-on showcase of the palette, **Family A (Architectural) vs. Family B (Capsule `9999px`) Concentric Corner Parity**, equal-height symmetrical grids, uniform `40px` forms, accordions, and modals. |
 
 ---
 
-## Quick Start (CSS + Optional JS Refraction Engine)
+## How to Use Midnight Frosted UI on Your Website
+
+### Pattern A · Public Websites & Landing Pages
+
+Drop `src/midnight-frosted.css` and `src/convex-squircle-refract.js` into any HTML, Next.js, Astro, React, or Vue site:
 
 ```html
 <link rel="stylesheet" href="./src/midnight-frosted.css" />
 
+<!-- 1. Sticky Frosted Alabaster Header with Concentric 9999px Nav Track -->
+<header class="site-header">
+  <a href="/" class="site-brand">Your Brand</a>
+  <nav class="mf-pill-track" data-soft-refract="true" data-radius="9999" data-disp="6" data-blur="18">
+    <a href="#features" class="mf-pill-item" data-active="true">Features</a>
+    <a href="#pricing" class="mf-pill-item">Pricing</a>
+    <a href="#faq" class="mf-pill-item">FAQ</a>
+  </nav>
+  <a href="#start" class="mf-btn mf-btn-primary">Get Started</a>
+</header>
+
+<!-- 2. Frosted Alabaster 14px Frame -> 100% Solid #ffffff 10px Content Sheet -->
+<section class="site-band">
+  <div class="site-frosted-frame">
+    <div class="site-sheet">
+      <h1>Atmospheric glass chrome. Razor-sharp readability.</h1>
+      <div class="mf-card-grid-3">
+        <article class="mf-card">...</article>
+        <article class="mf-card">...</article>
+        <article class="mf-card">...</article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Optional Low Monochrome Convex Squircle Refraction -->
+<script type="module">
+  import { initFrostedRefraction } from './src/convex-squircle-refract.js';
+  initFrostedRefraction({ mode: 'low' }); // 'low' | 'off'
+</script>
+```
+
+See [`demos/website-landing.html`](./demos/website-landing.html) for the full, copy-ready website template including Smoked Midnight Navy anchor sections, interactive pricing toggles, and `prefers-reduced-transparency` fallbacks.
+
+### Pattern B · Web Applications & Dashboards
+
+```html
 <div class="mf-stage" data-chrome="light">
   <div class="mf-shell">
     <aside class="mf-sidebar">...</aside>
@@ -62,7 +132,7 @@ Clone this repo and open either HTML file directly in Chrome/Safari/Edge (or ser
         <h1>Workspace</h1>
         <div class="mf-toolbar-group">
           <button class="mf-btn mf-btn-primary">Publish Now</button>
-          <button class="mf-btn mf-btn-frosted">Schedule Post</button>
+          <button class="mf-btn mf-btn-frosted">Schedule</button>
         </div>
       </header>
       <div class="mf-content-moat">
@@ -81,15 +151,10 @@ Clone this repo and open either HTML file directly in Chrome/Safari/Edge (or ser
         <button class="mf-pill-item" data-active="false">Pure Frost</button>
       </div>
       <div class="mf-dock-divider"></div>
-      <button class="mf-btn mf-btn-primary">+ New Post</button>
+      <button class="mf-btn mf-btn-primary">+ New Item</button>
     </div>
   </div>
 </div>
-
-<script type="module">
-  import { initFrostedRefraction } from './src/convex-squircle-refract.js';
-  initFrostedRefraction({ mode: 'low' });
-</script>
 ```
 
 ---
@@ -102,47 +167,45 @@ Zero external dependencies (`Node >= 20`):
 # Run built-in 14-assertion self-test + strict audit of this repo
 npm test
 
-# Audit any external app's changed files in strict v2027.3 mode
-node ./bin/audit-design-system.mjs --strict /path/to/your-app/src
+# Audit any project's CSS, HTML, or TSX files in strict v2027.3 mode
+node ./bin/audit-design-system.mjs --strict /path/to/your-site/src
 ```
 
-Catches 12 violation classes automatically:
-1. `LEGACY_HEX_ZERO` (banned legacy indigo/coral/terracotta/cream hexes)
-2. `NO_PASTEL_OR_NEON_ON_FROSTED` (bans pastel sky outer canvases & neon cyan CTAs)
-3. `NO_RGB_CHROMATIC_ABERRATION` (rejects `<feColorMatrix>` rainbow RGB splitting)
-4. `LOW_REFRACTION_SCALE_CAP` (caps monochrome `<feDisplacementMap>` at `<= 10px`)
-5. `NO_THICK_GLASS_BEVEL` (forbids `> 2px` glass borders)
-6. `NO_OVERFLOW_HIDDEN_ON_SHELL` (enforces `overflow: clip` on frosted app shells)
-7. `CONCENTRIC_DOCK_PARITY` (enforces `9999px` capsule parity on floating docks)
-8. `CANONICAL_RADIUS_SCALE` (enforces `{0, 5, 7, 8, 10, 13, 14, 999, 9999}` in `--strict` mode)
-9. `SYMMETRIC_HORIZONTAL_PADDING` (enforces `padding-left === padding-right` on cards/modals/docks/buttons)
-10. `NO_UNEQUAL_CARD_GRID_TRACKS` (enforces equal fractional tracks in card grids)
-11. `NO_HARDCODED_DOCK_LEFT_OFFSET` (forbids eyeballed pixel `left:` on floating docks)
+Automatically checks 12 rule families:
+1. `LEGACY_HEX_ZERO` — blocks off-palette legacy hexes
+2. `NO_PASTEL_OR_NEON_ON_FROSTED` — bans pastel baby-blue outer backdrops & neon cyan CTAs
+3. `NO_RGB_CHROMATIC_ABERRATION` — rejects `<feColorMatrix>` rainbow RGB channel splitting
+4. `LOW_REFRACTION_SCALE_CAP` — caps monochrome `<feDisplacementMap>` at `<= 10px`
+5. `NO_THICK_GLASS_BEVEL` — forbids `> 2px` glass bevel borders
+6. `NO_OVERFLOW_HIDDEN_ON_SHELL` — enforces `overflow: clip` on frosted app shells
+7. `CONCENTRIC_DOCK_PARITY` — enforces `9999px` capsule parity on floating docks
+8. `CANONICAL_RADIUS_SCALE` — enforces `{0, 5, 7, 8, 10, 13, 14, 999, 9999}` in `--strict` mode
+9. `SYMMETRIC_HORIZONTAL_PADDING` — enforces `padding-left === padding-right` on cards, modals, docks & buttons
+10. `NO_UNEQUAL_CARD_GRID_TRACKS` — enforces equal fractional tracks in multi-column card grids
+11. `NO_HARDCODED_DOCK_LEFT_OFFSET` — forbids eyeballed pixel `left:` on floating docks
 12. `REDUCED_TRANSPARENCY_REQUIRED` / `REDUCED_MOTION_REQUIRED` / `NO_INLINE_MIN_HEIGHT_OVERRIDE`
 
 ---
 
-## Using With Antigravity (`frosted-ui-adherence` Skill)
+## Using With AI Coding Agents (`frosted-ui-adherence` Skill)
 
-Install the bundled Antigravity skill globally once:
+Install the bundled skill once:
 
 ```bash
 mkdir -p ~/.gemini/config/skills
 cp -R ./skill/frosted-ui-adherence ~/.gemini/config/skills/frosted-ui-adherence
 ```
 
-Then in **any** project, ask Antigravity:
-> *"Use `frosted-ui-adherence` with `https://github.com/wildwoodai/midnight-frosted-ui` to implement this page."*
-
-*(Figma is completely optional — if you also supply a Figma link, the skill extracts screen layout hierarchy while strictly enforcing this repo's CSS/SVG optics, bilateral symmetry, and continuous linting.)*
+Then ask your agent in any project:
+> *"Use `frosted-ui-adherence` with `https://github.com/wildwoodai/midnight-frosted-ui` to implement this website or app screen."*
 
 ---
 
 ## Deep Documentation
 - [Advanced CSS, Transparency & Optical Architecture](./docs/OPTICS_AND_CSS_ARCHITECTURE.md)
 - [Uniformity, Bilateral Symmetry & Concentric Corner Parity](./docs/UNIFORMITY_AND_SYMMETRY.md)
-- [LLM & Antigravity Adherence Guide](./docs/LLM_ADHERENCE_GUIDE.md)
-- [Machine-Readable Tokens JSON](./tokens/tokens.json)
+- [LLM Adherence Guide](./docs/LLM_ADHERENCE_GUIDE.md)
+- [Machine-Readable Design Tokens JSON](./tokens/tokens.json)
 
 ## License
-[MIT](./LICENSE) — free to use, modify, and ship commercially or open source.
+[MIT](./LICENSE) — free to use, modify, and ship in personal, commercial, and open-source projects.

@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Cloud — Website Landing Demo · Midnight Navy · Frosted Glassmorphism UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/midnight-frosted.css" />
+  <style>
+    /* =========================================================================
+       WEBSITE LANDING PAGE PATTERN — v2027.3 Midnight Navy · Frosted Glassmorphism
+       Demonstrates how to apply the three-layer architecture to any public website:
+       1. Continuous Deep Midnight Navy atmospheric stage (#051122 -> #091d38)
+       2. Frosted Alabaster sticky header + 14px outer frames (1px specular rim)
+       3. 100% solid opaque #ffffff 10px content sheets alternating with
+          Deep Midnight Navy smoked-glass anchor sections
+       ========================================================================= */
+
+    body {
+      margin: 0;
+      padding-bottom: 88px;
+      background-color: #051122;
+      background-image:
+        radial-gradient(680px 460px at 14% 8%, rgba(20, 59, 112, 0.54), transparent 64%),
+        radial-gradient(560px 420px at 88% 16%, rgba(28, 76, 138, 0.36), transparent 64%),
+        radial-gradient(720px 520px at 54% 86%, rgba(14, 44, 87, 0.48), transparent 68%),
+        linear-gradient(155deg, #051122 0%, #091d38 48%, #040d1b 100%);
+      background-attachment: fixed;
+      color: var(--mf-ink-primary);
+      font-family: var(--mf-font-sans);
+      overflow-x: clip;
+    }
+
+    .site-container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: 0 20px;
+    }
+
+    @media (max-width: 768px) {
+      .site-container {
+        padding: 0 12px;
+      }
+    }
+
+    /* Sticky Frosted Alabaster Website Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, rgba(247, 250, 254, 0.88), rgba(232, 240, 249, 0.78));
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      backdrop-filter: blur(26px) saturate(140%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.64);
+      box-shadow: 0 10px 28px -16px rgba(2, 8, 22, 0.42);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 10px 0;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--mf-ink-primary);
+    }
+
+    .site-brand__mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #1f5698 0%, #153d72 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 4px 10px -2px rgba(21, 61, 114, 0.44);
+      flex-shrink: 0;
+    }
+
+    .site-brand__name {
+      font-family: var(--mf-font-display);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .site-header__secondary-btn {
+        display: none;
+      }
+
+      .site-dock-desktop-only {
+        display: none !important;
+      }
+    }
+
+    .site-nav-desktop {
+      display: none;
+    }
+
+    @media (min-width: 860px) {
+      .site-nav-desktop {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 9999px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(242, 247, 253, 0.68));
+        border: 1px solid rgba(15, 36, 66, 0.10);
+      }
+    }
+
+    .site-nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--mf-ink-secondary);
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .site-nav-link:hover {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--mf-ink-primary);
+    }
+
+    .site-nav-link[data-active="true"] {
+      background: #ffffff;
+      color: var(--mf-ink-primary);
+      box-shadow: 0 2px 8px -2px rgba(8, 24, 46, 0.14);
+    }
+
+    /* Section Rhythm & Frosted 14px Outer Frame -> 10px Solid #ffffff Sheet */
+    .site-band {
+      padding: 20px 0;
+    }
+
+    .site-band--hero {
+      padding-top: 28px;
+    }
+
+    .site-frosted-frame {
+      position: relative;
+      border-radius: 14px;
+      padding: 16px;
+      background: linear-gradient(155deg, rgba(247, 250, 254, 0.84), rgba(232, 240, 249, 0.72));
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      backdrop-filter: blur(26px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.64);
+      box-shadow:
+        0 24px 54px -20px rgba(2, 8, 22, 0.52),
+        0 6px 18px -8px rgba(2, 8, 22, 0.30);
+    }
+
+    .site-frosted-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.08) 46%,
+        rgba(255, 255, 255, 0.38) 100%
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .site-sheet {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      border: 1px solid #e2eaf3;
+      border-radius: 10px;
+      padding: 32px;
+      box-shadow: 0 2px 10px -4px rgba(8, 24, 46, 0.08);
+    }
+
+    @media (max-width: 768px) {
+      .site-frosted-frame {
+        padding: 12px;
+      }
+
+      .site-sheet {
+        padding: 20px;
+      }
+    }
+
+    /* Smoked Midnight Navy Anchor Band */
+    .site-smoked-frame {
+      position: relative;
+      border-radius: 14px;
+      padding: 36px;
+      background: linear-gradient(155deg, rgba(11, 30, 59, 0.86), rgba(5, 17, 34, 0.92));
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      box-shadow: 0 24px 54px -20px rgba(2, 8, 22, 0.62);
+    }
+
+    @media (max-width: 768px) {
+      .site-smoked-frame {
+        padding: 20px;
+      }
+    }
+
+    /* Typography & Pills */
+    .site-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #e6effa;
+      border: 1px solid #c5d9f2;
+      color: #153d72;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .site-eyebrow--dark {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: #dbeafe;
+    }
+
+    .site-eyebrow__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #1f5698;
+    }
+
+    .site-h1 {
+      margin: 0;
+      font-family: var(--mf-font-display);
+      font-size: clamp(2rem, 3.3vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--mf-ink-primary);
+    }
+
+    .site-h1 em {
+      font-style: normal;
+      color: #1f5698;
+    }
+
+    .site-h2 {
+      margin: 0;
+      font-family: var(--mf-font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .site-lead {
+      margin: 12px 0 0;
+      max-width: 58ch;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--mf-ink-body);
+    }
+
+    .site-smoked-frame .site-lead {
+      color: rgba(226, 236, 248, 0.88);
+    }
+
+    /* Hero Layout */
+    .site-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .site-hero-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .site-check-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--mf-ink-body);
+    }
+
+    .site-check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .site-check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #e6effa;
+      color: #1f5698;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .site-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .site-microcopy {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--mf-ink-muted);
+    }
+
+    /* Live Interactive Hero Widget Preview */
+    .hero-preview-shell {
+      border-radius: 14px;
+      padding: 14px;
+      background: linear-gradient(155deg, #051122 0%, #091d38 55%, #112d54 100%);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 18px 40px -16px rgba(5, 17, 34, 0.36);
+    }
+
+    .hero-preview-chrome {
+      border-radius: 10px;
+      padding: 12px;
+      background: linear-gradient(155deg, rgba(247, 250, 254, 0.90), rgba(232, 240, 249, 0.80));
+      border: 1px solid rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hero-preview-pane {
+      background: #ffffff;
+      border: 1px solid #e2eaf3;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .hero-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hero-metric-card {
+      background: #f7fafe;
+      border: 1px solid #e2eaf3;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .hero-metric-card__label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--mf-ink-muted);
+    }
+
+    .hero-metric-card__val {
+      margin-top: 4px;
+      font-family: var(--mf-font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--mf-ink-primary);
+    }
+
+    /* Comparison Table on Smoked Navy */
+    .site-table-wrap {
+      margin-top: 24px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      overflow-x: auto;
+    }
+
+    .site-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .site-table th,
+    .site-table td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .site-table th {
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .site-table td {
+      color: rgba(226, 236, 248, 0.88);
+    }
+
+    .site-table .col-highlight {
+      background: rgba(31, 86, 152, 0.28);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .site-smoked-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 820px) {
+      .site-smoked-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .site-smoked-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-smoked-tile__kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    .site-smoked-tile p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(226, 236, 248, 0.86);
+    }
+
+    /* Pricing Cards */
+    .pricing-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .pricing-card {
+      background: #ffffff;
+      border: 1px solid #e2eaf3;
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-card--featured {
+      border-color: #1f5698;
+      background: #f7fafe;
+      box-shadow: 0 12px 28px -14px rgba(21, 61, 114, 0.24);
+    }
+
+    .pricing-price {
+      margin: 12px 0 8px;
+      font-family: var(--mf-font-display);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--mf-ink-primary);
+      letter-spacing: -0.03em;
+    }
+
+    .pricing-price span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--mf-ink-muted);
+    }
+
+    .pricing-list {
+      list-style: none;
+      margin: 14px 0 20px;
+      padding: 14px 0 0;
+      border-top: 1px solid #e2eaf3;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--mf-ink-body);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 24px;
+      padding: 28px 0;
+      background: linear-gradient(180deg, rgba(247, 250, 254, 0.92), rgba(232, 240, 249, 0.86));
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      backdrop-filter: blur(22px) saturate(140%);
+      border-top: 1px solid rgba(255, 255, 255, 0.68);
+      color: var(--mf-ink-secondary);
+      font-size: 13.5px;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .site-footer__links a {
+      color: var(--mf-ink-secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .site-footer__links a:hover {
+      color: #1f5698;
+    }
+
+    /* Interactive Reduced-Transparency Preview Toggle */
+    body[data-reduced-transparency="true"] .site-header,
+    body[data-reduced-transparency="true"] .site-frosted-frame,
+    body[data-reduced-transparency="true"] .site-smoked-frame,
+    body[data-reduced-transparency="true"] .site-footer,
+    body[data-reduced-transparency="true"] .mf-floating-dock {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    body[data-reduced-transparency="true"] .site-header,
+    body[data-reduced-transparency="true"] .site-frosted-frame,
+    body[data-reduced-transparency="true"] .site-footer,
+    body[data-reduced-transparency="true"] .mf-floating-dock {
+      background: #f7fafe !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    body[data-reduced-transparency="true"] .site-smoked-frame {
+      background: #091d38 !important;
+      border-color: #1e3a5f !important;
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-header,
+      .site-frosted-frame,
+      .site-smoked-frame,
+      .site-footer {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+
+      .site-header,
+      .site-frosted-frame,
+      .site-footer {
+        background: #f7fafe;
+        border-color: #cbd5e1;
+      }
+
+      .site-smoked-frame {
+        background: #091d38;
+        border-color: #1e3a5f;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-nav-link,
+      .mf-btn,
+      .mf-pill-item {
+        transition: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Frosted Alabaster Header -->
+  <header class="site-header">
+    <div class="site-container site-header__inner">
+      <a href="#top" class="site-brand" aria-label="Northstar Cloud home">
+        <span class="site-brand__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.5 8.5 22 12 15.5 15.5 12 22 8.5 15.5 2 12 8.5 8.5 12 2" />
+          </svg>
+        </span>
+        <span class="site-brand__name">Northstar Cloud</span>
+      </a>
+
+      <nav class="site-nav-desktop" aria-label="Primary website navigation" data-soft-refract="true" data-radius="9999" data-disp="6" data-blur="18">
+        <a href="#features" class="site-nav-link" data-active="true">Features</a>
+        <a href="#compare" class="site-nav-link">Comparison</a>
+        <a href="#pricing" class="site-nav-link">Pricing</a>
+        <a href="#faq" class="site-nav-link">FAQ</a>
+      </nav>
+
+      <div class="mf-toolbar-group">
+        <a href="../index.html" class="mf-btn mf-btn-frosted site-header__secondary-btn" style="text-decoration: none;">Component Lab</a>
+        <a href="#pricing" class="mf-btn mf-btn-primary" style="text-decoration: none;">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Band 1: Hero — Frosted Alabaster 14px Frame -> Solid #ffffff 10px Sheet -->
+    <section class="site-band site-band--hero">
+      <div class="site-container">
+        <div class="site-frosted-frame">
+          <div class="site-sheet site-hero-grid">
+            <div>
+              <p class="site-eyebrow">
+                <span class="site-eyebrow__dot" aria-hidden="true"></span>
+                Website Template Demo · Midnight Frosted UI v2027.3
+              </p>
+              <h1 class="site-h1">
+                Atmospheric glass chrome. <em>Razor-sharp</em> website readability.
+              </h1>
+              <p class="site-lead">
+                This interactive demo shows how any SaaS, developer tool, or studio website can pair a deep Midnight Navy stage and frosted navigation with 100% solid white content sheets.
+              </p>
+
+              <ul class="site-check-list">
+                <li>
+                  <span class="site-check-icon" aria-hidden="true">&#10003;</span>
+                  <span><strong>16.8:1 headline contrast:</strong> deep ink on solid white sheets keeps long-form copy and pricing effortless to scan.</span>
+                </li>
+                <li>
+                  <span class="site-check-icon" aria-hidden="true">&#10003;</span>
+                  <span><strong>Concentric corner geometry:</strong> 14px frosted shells wrap 10px sheets and 8px buttons; floating docks stay 9999px capsule-in-capsule.</span>
+                </li>
+                <li>
+                  <span class="site-check-icon" aria-hidden="true">&#10003;</span>
+                  <span><strong>Drop-in CSS + optional SVG optics:</strong> zero build tools required, with built-in reduced-transparency fallbacks.</span>
+                </li>
+              </ul>
+
+              <div class="site-cta-row">
+                <a href="#pricing" class="mf-btn mf-btn-primary" style="height: 44px; padding: 0 20px; text-decoration: none;">Try Interactive Pricing &rarr;</a>
+                <a href="./scheduler-workspace.html" class="mf-btn mf-btn-frosted" style="height: 44px; padding: 0 20px; text-decoration: none;">Open Web App Demo</a>
+              </div>
+              <p class="site-microcopy">MIT Licensed · Zero proprietary branding · Works in plain HTML, React, Next.js, Vue, or Astro</p>
+            </div>
+
+            <!-- Interactive Mini-Product Preview -->
+            <div class="hero-preview-shell" aria-label="Interactive product preview widget">
+              <div class="hero-preview-chrome">
+                <div class="hero-preview-topbar">
+                  <strong style="font-size: 13px; color: var(--mf-ink-primary);">Live Deployment Overview</strong>
+                  <div class="mf-pill-track" role="group" aria-label="Select region preview">
+                    <button type="button" class="mf-pill-item" id="reg-us" data-active="true" onclick="setRegion('us')">US-West</button>
+                    <button type="button" class="mf-pill-item" id="reg-eu" data-active="false" onclick="setRegion('eu')">EU-Central</button>
+                  </div>
+                </div>
+                <div class="hero-preview-pane">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                    <div>
+                      <div style="font-size: 14px; font-weight: 700; color: var(--mf-ink-primary);" id="preview-title">Edge Cluster · Portland, OR</div>
+                      <div style="font-size: 12px; color: var(--mf-ink-muted); margin-top: 2px;">Sample UI preview · Click region pill above to update live</div>
+                    </div>
+                    <span class="mf-status-pill" style="background: #ecfdf5; color: #047857; border-color: #a7f3d0;">Healthy</span>
+                  </div>
+
+                  <div class="hero-metrics-grid">
+                    <div class="hero-metric-card">
+                      <div class="hero-metric-card__label">P95 Latency</div>
+                      <div class="hero-metric-card__val" id="metric-lat">18 ms</div>
+                    </div>
+                    <div class="hero-metric-card">
+                      <div class="hero-metric-card__label">Uptime</div>
+                      <div class="hero-metric-card__val" id="metric-up">99.99%</div>
+                    </div>
+                    <div class="hero-metric-card">
+                      <div class="hero-metric-card__label">Throughput</div>
+                      <div class="hero-metric-card__val" id="metric-rps">42.8k/s</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Symmetric 3-Column Feature Grid -->
+    <section id="features" class="site-band">
+      <div class="site-container">
+        <div class="site-frosted-frame">
+          <div class="site-sheet">
+            <p class="site-eyebrow">
+              <span class="site-eyebrow__dot" aria-hidden="true"></span>
+              Three-Layer Website Architecture
+            </p>
+            <h2 class="site-h2">Bilateral symmetry and equal heights on every row.</h2>
+            <p class="site-lead">
+              Every card grid uses equal fractional tracks, identical horizontal padding, and bottom-pinned links so top and bottom edges stay razor-aligned across desktop and mobile.
+            </p>
+
+            <div class="mf-card-grid-3" style="margin-top: 24px;">
+              <article class="mf-card">
+                <span class="site-eyebrow" style="margin-bottom: 10px;">01 · Wayfinding Chrome</span>
+                <h3 style="margin: 0; font-size: 16px; font-weight: 700;">Frosted Alabaster Frames</h3>
+                <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--mf-ink-secondary);">
+                  Sticky headers, outer 14px frames, and floating 9999px docks use calm frosted alabaster with paper-thin 1px diagonal specular rims.
+                </p>
+                <div class="mf-card-footer" style="font-size: 13px; font-weight: 600; color: #1f5698; border-top: 1px solid #e2eaf3;">
+                  backdrop-filter: blur(26px) saturate(140%)
+                </div>
+              </article>
+
+              <article class="mf-card">
+                <span class="site-eyebrow" style="margin-bottom: 10px;">02 · Solid Reading Plane</span>
+                <h3 style="margin: 0; font-size: 16px; font-weight: 700;">100% Opaque White Sheets</h3>
+                <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--mf-ink-secondary);">
+                  Body copy, pricing tiers, screenshots, and forms always sit on solid #ffffff 10px surfaces — zero glass-on-glass glare or muddied contrast.
+                </p>
+                <div class="mf-card-footer" style="font-size: 13px; font-weight: 600; color: #1f5698; border-top: 1px solid #e2eaf3;">
+                  WCAG AAA Ink · #08182e (16.8:1)
+                </div>
+              </article>
+
+              <article class="mf-card">
+                <span class="site-eyebrow" style="margin-bottom: 10px;">03 · Restrained Optics</span>
+                <h3 style="margin: 0; font-size: 16px; font-weight: 700;">Low Monochrome Refraction</h3>
+                <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--mf-ink-secondary);">
+                  Uses kube.io's Convex Squircle height profile and nikdelvin's chained blur pipeline at 6–8px displacement with zero RGB rainbow fringing.
+                </p>
+                <div class="mf-card-footer" style="font-size: 13px; font-weight: 600; color: #1f5698; border-top: 1px solid #e2eaf3;">
+                  Zero chromatic aberration
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Deep Midnight Navy Smoked Glass Anchor Section -->
+    <section id="compare" class="site-band">
+      <div class="site-container">
+        <div class="site-smoked-frame">
+          <p class="site-eyebrow site-eyebrow--dark">High-Contrast Visual Anchor</p>
+          <h2 class="site-h2">Alternate frosted light sheets with smoked Midnight Navy sections.</h2>
+          <p class="site-lead">
+            Smoked dark-navy sections give comparison tables, proof blocks, and closing CTAs unmistakable visual rhythm while keeping the page calm and disciplined.
+          </p>
+
+          <div class="site-table-wrap">
+            <table class="site-table">
+              <thead>
+                <tr>
+                  <th scope="col">Design Dimension</th>
+                  <th scope="col" class="col-highlight">Midnight Frosted UI (v2027.3)</th>
+                  <th scope="col">Heavy "Liquid Glass" Demos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Content Legibility</td>
+                  <td class="col-highlight">100% solid #ffffff content sheets (16.8:1 contrast)</td>
+                  <td>Text floating directly over noisy blurred backgrounds</td>
+                </tr>
+                <tr>
+                  <td>Optical Refraction</td>
+                  <td class="col-highlight">Low monochrome Convex Squircle (6–8px, zero RGB split)</td>
+                  <td>High-distortion RGB rainbow edges that distract reading</td>
+                </tr>
+                <tr>
+                  <td>Corner Geometry</td>
+                  <td class="col-highlight">Strict concentric parity (14/10/8/7/5px or 9999px)</td>
+                  <td>Pill switches jammed inside rectangular 12px bars</td>
+                </tr>
+                <tr>
+                  <td>Accessibility Fallback</td>
+                  <td class="col-highlight">Built-in reduced-transparency &amp; reduced-motion rules</td>
+                  <td>Unreadable translucent layers when blur is disabled</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="site-smoked-grid">
+            <div class="site-smoked-tile">
+              <span class="site-smoked-tile__kicker">Paper-Thin 1px Rims</span>
+              <p>Diagonal white specular highlights built with CSS mask-composite: exclude — zero heavy bevel borders.</p>
+            </div>
+            <div class="site-smoked-tile">
+              <span class="site-smoked-tile__kicker">One Primary Action Color</span>
+              <p>Vibrant Royal Navy Frosted Glass (#1f5698 &rarr; #153d72) across every primary CTA with zero neon cyan clash.</p>
+            </div>
+            <div class="site-smoked-tile">
+              <span class="site-smoked-tile__kicker">Machine-Checked Rules</span>
+              <p>Run the included zero-dependency CLI linter on CI or after every AI agent edit to guarantee zero drift.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Interactive Pricing Section -->
+    <section id="pricing" class="site-band">
+      <div class="site-container">
+        <div class="site-frosted-frame">
+          <div class="site-sheet">
+            <div class="pricing-head">
+              <div>
+                <p class="site-eyebrow">
+                  <span class="site-eyebrow__dot" aria-hidden="true"></span>
+                  Interactive Website Pattern
+                </p>
+                <h2 class="site-h2">Concentric 9999px billing toggle + equal-height pricing cards.</h2>
+              </div>
+
+              <div class="mf-pill-track" role="group" aria-label="Billing interval">
+                <button type="button" class="mf-pill-item" id="bill-monthly" data-active="true" onclick="setBilling('monthly')">Monthly</button>
+                <button type="button" class="mf-pill-item" id="bill-annual" data-active="false" onclick="setBilling('annual')">Annual · Save 20%</button>
+              </div>
+            </div>
+
+            <div class="mf-card-grid-3">
+              <article class="pricing-card">
+                <span class="mf-status-pill" style="align-self: flex-start;">Starter</span>
+                <div class="pricing-price" data-monthly="$19" data-annual="$15">$19 <span>/ month</span></div>
+                <p style="margin: 0; font-size: 13.5px; color: var(--mf-ink-secondary);">For solo builders launching a crisp marketing site or side project.</p>
+                <ul class="pricing-list">
+                  <li>&#10003; Up to 3 environments</li>
+                  <li>&#10003; Global edge caching</li>
+                  <li>&#10003; Email support</li>
+                </ul>
+                <div class="mf-card-footer">
+                  <button type="button" class="mf-btn mf-btn-frosted" style="width: 100%; height: 40px;">Choose Starter</button>
+                </div>
+              </article>
+
+              <article class="pricing-card pricing-card--featured">
+                <span class="mf-status-pill" style="align-self: flex-start; background: #e6effa; color: #153d72; border-color: #c5d9f2;">Recommended · Growth</span>
+                <div class="pricing-price" data-monthly="$49" data-annual="$39">$49 <span>/ month</span></div>
+                <p style="margin: 0; font-size: 13.5px; color: var(--mf-ink-secondary);">For product teams shipping full web apps and customer portals.</p>
+                <ul class="pricing-list">
+                  <li>&#10003; Unlimited preview deployments</li>
+                  <li>&#10003; Multi-region telemetry &amp; alerts</li>
+                  <li>&#10003; Role-based team workspaces</li>
+                </ul>
+                <div class="mf-card-footer">
+                  <button type="button" class="mf-btn mf-btn-primary" style="width: 100%; height: 40px;">Start Free Trial</button>
+                </div>
+              </article>
+
+              <article class="pricing-card">
+                <span class="mf-status-pill" style="align-self: flex-start;">Scale</span>
+                <div class="pricing-price" data-monthly="$129" data-annual="$99">$129 <span>/ month</span></div>
+                <p style="margin: 0; font-size: 13.5px; color: var(--mf-ink-secondary);">For organizations requiring custom SLAs, SSO, and dedicated support.</p>
+                <ul class="pricing-list">
+                  <li>&#10003; Dedicated edge clusters</li>
+                  <li>&#10003; SAML SSO &amp; audit logs</li>
+                  <li>&#10003; 99.99% uptime SLA</li>
+                </ul>
+                <div class="mf-card-footer">
+                  <button type="button" class="mf-btn mf-btn-frosted" style="width: 100%; height: 40px;">Contact Sales</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Accordion FAQ -->
+    <section id="faq" class="site-band">
+      <div class="site-container">
+        <div class="site-frosted-frame">
+          <div class="site-sheet">
+            <p class="site-eyebrow">
+              <span class="site-eyebrow__dot" aria-hidden="true"></span>
+              Progressive Disclosure Pattern
+            </p>
+            <h2 class="site-h2">Clean expandable disclosures with a 4px Royal Navy open rail.</h2>
+
+            <div class="mf-card-grid-2" style="margin-top: 20px; align-items: start;">
+              <details class="mf-accordion" open>
+                <summary>Can I use Midnight Frosted UI on a commercial website?</summary>
+                <div style="padding: 14px 16px; font-size: 14px; color: var(--mf-ink-secondary); line-height: 1.55;">
+                  Yes. Everything in this repository — CSS tokens, Convex Squircle SVG refraction engine, HTML templates, and automated linter — is released under the permissive MIT License.
+                </div>
+              </details>
+
+              <details class="mf-accordion">
+                <summary>Does it require Tailwind, React, or a bundler?</summary>
+                <div style="padding: 14px 16px; font-size: 14px; color: var(--mf-ink-secondary); line-height: 1.55;">
+                  No. This entire website demo runs on standard HTML, CSS custom properties (<code>src/midnight-frosted.css</code>), and an optional 2 KB ES module (<code>src/convex-squircle-refract.js</code>).
+                </div>
+              </details>
+
+              <details class="mf-accordion">
+                <summary>What happens in browsers without SVG backdrop filters?</summary>
+                <div style="padding: 14px 16px; font-size: 14px; color: var(--mf-ink-secondary); line-height: 1.55;">
+                  Safari and Firefox automatically receive crisp frosted glass via <code>-webkit-backdrop-filter: blur(...) saturate(140%)</code>, while users with <code>prefers-reduced-transparency: reduce</code> get high-contrast solid alabaster and white surfaces.
+                </div>
+              </details>
+
+              <details class="mf-accordion">
+                <summary>How do I swap in my own brand logo and accent hue?</summary>
+                <div style="padding: 14px 16px; font-size: 14px; color: var(--mf-ink-secondary); line-height: 1.55;">
+                  Replace the inline SVG mark in <code>.site-brand</code> and override <code>--mf-royal-500</code> / <code>--mf-royal-600</code> in your stylesheet while keeping the three-layer architecture and concentric radius rules intact.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container site-footer__inner">
+      <span><strong>Midnight Frosted UI</strong> · Open-Source MIT Design System Demo (Northstar Cloud is a fictional sample brand)</span>
+      <div class="site-footer__links">
+        <a href="../index.html">Component Lab</a>
+        <a href="./scheduler-workspace.html">Web App Demo</a>
+        <a href="https://github.com/wildwoodai/midnight-frosted-ui">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Centered Concentric 9999px Floating Controls Dock -->
+  <div class="mf-floating-dock-wrap">
+    <div class="mf-floating-dock" data-soft-refract="true" data-radius="9999" data-disp="7" data-blur="20">
+      <div class="mf-pill-track" role="group" aria-label="Optical mode">
+        <button type="button" class="mf-pill-item" id="opt-low" data-active="true" onclick="setOptics('low')">Low Refraction</button>
+        <button type="button" class="mf-pill-item" id="opt-off" data-active="false" onclick="setOptics('off')">Pure Frost</button>
+      </div>
+      <div class="mf-dock-divider site-dock-desktop-only" aria-hidden="true"></div>
+      <button type="button" class="mf-pill-item site-dock-desktop-only" id="btn-reduce-trans" data-active="false" onclick="toggleReducedTransparency()">Solid Fallback</button>
+      <a href="./scheduler-workspace.html" class="mf-btn mf-btn-primary site-dock-desktop-only" style="text-decoration: none;">Web App Demo</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initFrostedRefraction } from '../src/convex-squircle-refract.js';
+    const refract = initFrostedRefraction({ mode: 'low' });
+
+    window.setOptics = (mode) => {
+      refract.setMode(mode);
+      document.getElementById('opt-low').dataset.active = String(mode === 'low');
+      document.getElementById('opt-off').dataset.active = String(mode === 'off');
+    };
+
+    window.toggleReducedTransparency = () => {
+      const next = document.body.dataset.reducedTransparency !== 'true';
+      document.body.dataset.reducedTransparency = String(next);
+      document.getElementById('btn-reduce-trans').dataset.active = String(next);
+    };
+
+    window.setRegion = (region) => {
+      const isUs = region === 'us';
+      document.getElementById('reg-us').dataset.active = String(isUs);
+      document.getElementById('reg-eu').dataset.active = String(!isUs);
+      document.getElementById('preview-title').textContent = isUs
+        ? 'Edge Cluster · Portland, OR'
+        : 'Edge Cluster · Frankfurt, DE';
+      document.getElementById('metric-lat').textContent = isUs ? '18 ms' : '14 ms';
+      document.getElementById('metric-up').textContent = '99.99%';
+      document.getElementById('metric-rps').textContent = isUs ? '42.8k/s' : '38.4k/s';
+    };
+
+    window.setBilling = (interval) => {
+      const isMonthly = interval === 'monthly';
+      document.getElementById('bill-monthly').dataset.active = String(isMonthly);
+      document.getElementById('bill-annual').dataset.active = String(!isMonthly);
+      document.querySelectorAll('.pricing-price').forEach((el) => {
+        const price = isMonthly ? el.dataset.monthly : el.dataset.annual;
+        el.innerHTML = `${price} <span>/ month${isMonthly ? '' : ' billed yearly'}</span>`;
+      });
+    };
+  </script>
+</body>
+</html>
